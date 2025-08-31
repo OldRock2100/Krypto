@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Prices Real-Time</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #181a20; color: #fff; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 40px auto; background: #23272f; border-radius: 10px; padding: 30px; box-shadow: 0 2px 8px #0005; }
+        h1 { text-align: center; margin-bottom: 30px; }
+        .crypto-list { list-style: none; padding: 0; }
+        .crypto-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #333; }
+        .crypto-item:last-child { border-bottom: none; }
+        .crypto-name { font-weight: bold; }
+        .crypto-price { font-size: 1.2em; }
+        .stats-card {
+            background: #23272f;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #0005;
+            padding: 20px 20px 25px 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="position:relative;">
+            Crypto Prices (<span id="currencyLabel" style="cursor:pointer; color:#aaa; font-weight:bold;" title="Double-click to toggle currency">USD</span> <span id="rateBadge" style="font-size:0.8em; color:#9aa; margin-left:8px"></span>)
+
+        </h1>
+        <ul class="crypto-list" id="cryptoList">
+            <!-- Prices will be inserted here -->
+        </ul>
+        <div class="stats-card">
+            <h2 style="font-size:1.1em; margin-bottom:10px;">Statistics</h2>
+            <label for="rangeSelect">Show prices for: </label>
+            <select id="rangeSelect">
+                <option value="3">Last 3 days</option>
+                <option value="5">Last 5 days</option>
+            </select>
+            <div id="statsContainer" style="margin-top:15px;"></div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
