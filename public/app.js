@@ -102,8 +102,9 @@ function renderPrices(prices) {
         if (typeof price === 'number' && currency === 'EUR') price = price * eurRate;
         const item = document.createElement('li');
         item.className = 'crypto-item';
+        const nameStyle = crypto.symbol === 'BTCUSDT' ? 'color: #FFD700;' : '';
         item.innerHTML = `
-            <span class=\"crypto-name\">${crypto.name}</span>
+            <span class=\"crypto-name\" style=\"${nameStyle}\">${crypto.name}</span>
             <span class=\"crypto-price\">${price ? Number(price).toLocaleString('en-US', { style: 'currency', currency: currency }) : 'Loading...'}</span>
         `;
         listEl.appendChild(item);
